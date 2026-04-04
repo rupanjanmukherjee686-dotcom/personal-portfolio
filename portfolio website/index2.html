@@ -155,6 +155,161 @@
 
             /* Translates up by the exact height of the starfield */
         }
+
+        /* ===== MOBILE RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            /* Navbar adjustments */
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            nav h2 {
+                font-size: 20px;
+                margin-bottom: 10px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+            }
+
+            nav a {
+                display: block;
+                font-size: 14px;
+            }
+
+            /* Sections */
+            section {
+                height: auto;
+                min-height: 100vh;
+                padding: 40px 20px;
+                font-size: 24px;
+            }
+
+            /* Moon and Earth repositioning for mobile */
+            .moon {
+                width: 120px;
+                height: 120px;
+                right: -80px;
+                top: 20%;
+                opacity: 0.6;
+            }
+
+            .moon1 {
+                width: 120px;
+                height: 120px;
+                left: 0;
+                top: 0;
+            }
+
+            .earth {
+                width: 120px;
+                height: 120px;
+                left: -80px;
+                top: 60%;
+                opacity: 0.6;
+            }
+
+            .earth1 {
+                width: 200px;
+                height: 200px;
+                left: -40px;
+                top: -40px;
+            }
+
+            /* Profile image */
+            .profile-img {
+                width: 120px;
+                left: 50%;
+                transform: translateX(-50%);
+                top: 0;
+            }
+
+            /* Text adjustments */
+            p {
+                font-size: 18px;
+                text-align: center;
+            }
+
+            section div {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            /* Stars animation speed adjustment */
+            @keyframes moveStars {
+                from {
+                    transform: translateY(0px);
+                }
+                to {
+                    transform: translateY(-1500px);
+                }
+            }
+        }
+
+        @media (max-width: 480px) {
+            /* Extra small devices */
+            nav {
+                padding: 12px 15px;
+            }
+
+            nav h2 {
+                font-size: 16px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            section {
+                min-height: 100vh;
+                padding: 30px 15px;
+                font-size: 20px;
+            }
+
+            .moon {
+                width: 80px;
+                height: 80px;
+                right: -50px;
+            }
+
+            .moon1 {
+                width: 80px;
+                height: 80px;
+            }
+
+            .earth {
+                width: 80px;
+                height: 80px;
+                left: -50px;
+            }
+
+            .earth1 {
+                width: 150px;
+                height: 150px;
+                left: -35px;
+                top: -35px;
+            }
+
+            .profile-img {
+                width: 100px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+
+            /* Reduce star count for better performance on mobile */
+            .star-layer {
+                animation: moveStars linear infinite;
+            }
+        }
+
     </style>
 </head>
 
@@ -181,9 +336,9 @@
     </div>
 
     <div class="earth" id="earth">
-        <img class="earth1"
+       <a href="https://en.wikipedia.org/wiki/Earth" target="_blank"> <img class="earth1"
             src="/960px-Meteosat-12-fci-march-equinox-2025-noon-removebg-preview.png"
-            alt="earth">
+            alt="earth"></a>
     </div>
 
     <section id="home">
@@ -197,6 +352,9 @@
     <section id="education">Education </section>
     <section id="projects">Projects </section>
     <section id="social">Social Links</section>
+
+
+        
 
     <script>
         let moon = document.getElementById("moon");
@@ -248,10 +406,13 @@ scale(${1 + scroll * 0.0005})
 
         // Initialize the two star layers
         // Fast layer = larger stars, moves faster (foreground)
-        createStarfield('stars-fast', 100, 2, 40);
-
+        let isMobile = window.innerWidth <= 768;
+        let fastStarCount = isMobile ? 50 : 100;
+        let slowStarCount = isMobile ? 100 : 200;
+        
+        createStarfield('stars-fast', fastStarCount, 2, 40);
         // Slow layer = smaller stars, moves slower (background)
-        createStarfield('stars-slow', 200, 1, 80); 
+        createStarfield('stars-slow', slowStarCount, 1, 80); 
     </script>
 
 </body>
